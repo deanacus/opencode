@@ -30,13 +30,14 @@ Personal configuration for [OpenCode](https://opencode.ai), an AI-powered coding
 
 Slash commands available via `/command`:
 
-| Command           | Description                                                 |
-| ----------------- | ----------------------------------------------------------- |
-| `/commit`         | Create atomic git commits with conventional commit messages |
-| `/gather-context` | Gather repository state and recent changes                  |
-| `/research`       | Research topics using codebase analysis and external docs   |
-| `/review`         | Run code review on files or recent changes                  |
-| `/test`           | Write tests for code using TDD or verification mode         |
+| Command           | Description                                                  |
+| ----------------- | ------------------------------------------------------------ |
+| `/commit`         | Create atomic git commits with conventional commit messages  |
+| `/gather-context` | Gather repository state and recent changes                   |
+| `/research`       | Research topics using codebase analysis and external docs    |
+| `/review-pr`      | Review a GitHub PR against its Jira AC and publish to the PR |
+| `/start-ticket`   | Gather Jira context, claim the ticket, branch, and plan      |
+| `/test`           | Write tests for code using TDD or verification mode          |
 
 ## Agents
 
@@ -55,9 +56,14 @@ Custom subagents for specialized tasks:
 
 Loadable instruction modules that provide domain-specific workflows:
 
-| Skill                 | Description                                                     |
-| --------------------- | --------------------------------------------------------------- |
-| `code-review`         | 4-layer review methodology                                      |
-| `frontend-design`     | Guidelines for creating distinctive frontend interfaces         |
-| `jira-ticket-context` | Load Jira ticket context from the current git branch using acli |
-| `testing`             | Comprehensive testing methodology                               |
+| Skill                 | Description                                                          |
+| --------------------- | -------------------------------------------------------------------- |
+| `aikido`              | Enforce mandatory security scanning for all code changes             |
+| `code-review`         | 4-layer review methodology                                           |
+| `frontend-design`     | Guidelines for creating distinctive frontend interfaces              |
+| `gh-cli`              | Guidelines for using the gh cli to interact with Github              |
+| `jira-ticket-context` | Load a Jira ticket plus its epic, linked issues and Confluence pages |
+| `jira-workflow`       | Claim, transition and (sparingly) comment on tickets while working   |
+| `publish-review`      | Instructions on publishing code review findings to a PR              |
+| `testing`             | Comprehensive testing methodology                                    |
+
