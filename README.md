@@ -66,7 +66,7 @@ Loadable instruction modules that provide domain-specific workflows:
 | `frontend-design`     | Guidelines for creating distinctive frontend interfaces              |
 | `gh-cli`              | Guidelines for using the gh cli to interact with Github              |
 | `jira-ticket-context` | Load a Jira ticket plus its epic, linked issues and Confluence pages |
-| `jira-workflow`       | Claim, transition and (sparingly) comment on tickets while working   |
+| `jira-workflow`       | Claim, add to sprint, transition, and (sparingly) comment on tickets |
 | `publish-review`      | Instructions on publishing code review findings to a PR              |
 | `testing`             | Comprehensive testing methodology                                    |
 
