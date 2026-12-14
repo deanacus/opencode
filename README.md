@@ -16,7 +16,6 @@ Personal configuration for [OpenCode](https://opencode.ai), an AI-powered coding
 
 `opencode.json` contains:
 
-- **Theme**: `ayu`
 - **MCP Servers**:
   - `chrome-devtools` - Browser automation and debugging
   - `context7` - Documentation lookup (remote)
