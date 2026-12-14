@@ -54,21 +54,25 @@ Systematic code review across 4 layers with severity classification. Only report
 
 ## Severity Classification
 
-| Severity | Icon | Criteria                                             | Action Required       |
-| -------- | ---- | ---------------------------------------------------- | --------------------- |
-| Critical | 🔴   | Security vulns, crashes, data loss, corruption       | Must fix before merge |
-| Major    | 🟠   | Bugs, performance issues, missing error handling     | Should fix            |
-| Minor    | 🟡   | Code smells, maintainability issues, test gaps       | Nice to fix           |
-| Nitpick  | 🟢   | Style preferences, naming suggestions, documentation | Optional              |
+| Severity | Icon | Criteria                                             | Action Required       | Blocking | Conventional Comments label |
+| -------- | ---- | ---------------------------------------------------- | --------------------- | -------- | --------------------------- |
+| Critical | 🔴   | Security vulns, crashes, data loss, corruption       | Must fix before merge | Yes      | `issue` / `fix`             |
+| Major    | 🟠   | Bugs, performance issues, missing error handling     | Must fix before merge | Yes      | `issue` / `fix`             |
+| Minor    | 🟡   | Code smells, maintainability issues, test gaps       | Nice to fix           | No       | `suggestion`                |
+| Nitpick  | 🟢   | Style preferences, naming suggestions, documentation | Optional              | No       | `nit`                       |
+
+Critical and Major findings are always blocking. Never add the `(non-blocking)` decoration to them. If a bug genuinely doesn't need fixing before merge, it isn't Major: reclassify it and say why.
 
 ## Confidence Threshold
 
 **Only report findings with ≥80% confidence.**
 
+Confidence decides whether a finding is reported, not how severe it is. Once a bug clears the threshold, classify it by its impact. Don't downgrade it to Minor because of residual uncertainty.
+
 If uncertain about an issue:
 
 - State the uncertainty explicitly: "Potential issue (70% confidence): ..."
-- Suggest investigation rather than assert a problem
+- Suggest investigation rather than assert a problem. If the answer would decide whether the change is correct, raise it as a blocking `question`
 - Prefer false negatives over false positives (reduce noise)
 
 ## Review Process
@@ -85,6 +89,9 @@ Structure your review as:
 
 1. **Files Reviewed** - List all files analyzed
 2. **Overall Assessment** - APPROVE | REQUEST_CHANGES | NEEDS_DISCUSSION
+   - REQUEST_CHANGES if there is any Critical or Major finding
+   - NEEDS_DISCUSSION if there are no Critical or Major findings but a blocking `question` is open
+   - APPROVE only if every finding is Minor or Nitpick
 3. **Summary** - 2-3 sentence overview
 4. **Critical Issues** (🔴) - With file:line references
 5. **Major Issues** (🟠) - With file:line references

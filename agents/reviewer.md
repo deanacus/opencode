@@ -139,12 +139,7 @@ Read code systematically:
 - Avoid flattery ("Great job...", "Thanks for...")
 - Write so reader can quickly understand without reading closely
 
-**Severity levels:**
-
-```
-CRITICAL: Security vulnerability or correctness bug
-SUGGEST: Improvement worth considering
-```
+**Severity levels:** use the four severities from the code-review skill (Critical, Major, Minor, Nitpick) and their Conventional Comments labels. Any correctness bug is at least Major, and therefore blocking.
 
 **Be specific:**
 
@@ -177,7 +172,7 @@ SUGGEST: Improvement worth considering
 ### Issues
 
 ```
-[CATEGORY] Issue description
+[SEVERITY] label: Issue description
    Location: file.ts:123
    Problem: What's wrong and why
    Fix: Specific suggestion
@@ -198,9 +193,9 @@ SUGGEST: Improvement worth considering
 
 ### Recommendation
 
-- **APPROVE**: Ship it
-- **APPROVE WITH NOTES**: Minor follow-ups
-- **REQUEST CHANGES**: Must address critical issues
+- **APPROVE**: No findings, or only Nitpicks
+- **APPROVE WITH NOTES**: Only Minor or Nitpick findings
+- **REQUEST CHANGES**: Any Critical or Major finding (any bug)
 
 ## Philosophy
 
