@@ -13,7 +13,7 @@ Systematic code review across 4 layers with severity classification. Only report
 
 - Before reporting implementation completion
 - When explicitly asked to review code
-- When using the `/review` command
+- When using the `/review-pr` command
 - As an independent audit after code changes
 
 ## The 4 Review Layers
