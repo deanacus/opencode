@@ -17,13 +17,17 @@ Personal configuration for [OpenCode](https://opencode.ai), an AI-powered coding
 `opencode.json` contains:
 
 - **MCP Servers**:
+  - `aikido` - Security scanning of code changes
+  - `amplitude` - Product analytics (remote)
+  - `atlassian` - Jira and Confluence (remote)
   - `chrome-devtools` - Browser automation and debugging
   - `context7` - Documentation lookup (remote)
-  - `fetch` - Web content fetching (Docker)
-  - `sequential-thinking` - Step-by-step reasoning
-  - `mongo` - MongoDB operations (read-only, localhost)
-  - `github` - GitHub integration (disabled)
-  - `playwright` - Browser automation (disabled)
+  - `coralogix` - Logs, metrics and traces (remote)
+  - `figma` - Design context from the Figma desktop app (local server)
+  - `helix` - Security guidance for coding sessions (remote)
+  - `launchdarkly` - Feature flag management (remote)
+  - `mongo` - MongoDB operations (read-only, disabled)
+  - `playwright` - Browser automation
 
 ## Commands
 
